@@ -100,3 +100,26 @@ class UserDetailView(APIView):
         serializer = UserCreateSerializer(user)
 
         return Response(serializer.data)
+
+    def delete(self, request, pk):
+        user = self.get_object(pk)
+
+        if user is None:
+            return Response(
+                {"detail": "Utilisateur introuvable."},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        # Empêcher la suppression de son propre compte
+        if user.id == request.user.id:
+            return Response(
+                {"detail": "Vous ne pouvez pas supprimer votre propre compte."},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        user.delete()
+
+        return Response(
+            {"detail": "Utilisateur supprimé avec succès."},
+            status=status.HTTP_200_OK
+        )

@@ -9,6 +9,7 @@ from apps.users.views import (
     UserDetailView
 
 )
+from django.urls import path, include
 
 
 urlpatterns = [
@@ -45,6 +46,8 @@ path(
     UserDetailView.as_view(),
     name="user-detail"
 ),
+path(
+    "api/inventory/", include("apps.inventory.urls")),
 
 ]
 

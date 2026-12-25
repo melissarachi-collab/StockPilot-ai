@@ -45,6 +45,8 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
         return {
             "refresh": str(refresh),
             "access": str(refresh.access_token),
+            "role": user.role,
+            "username": user.username,
         }
 
 class LogoutSerializer(serializers.Serializer):
@@ -68,9 +70,10 @@ class UserCreateSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ["id", "username", "email", "password", "role"]
+        fields = ["id", "username", "email", "password", "role", "is_active"]
         extra_kwargs = {
-            "password": {"write_only": True}
+            "password": {"write_only": True},
+            "is_active": {"read_only": True},
         }
 
     def create(self, validated_data):
